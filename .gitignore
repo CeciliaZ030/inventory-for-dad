@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+
+# Local runtime data. The server recreates this from data/seed.json.
+data/db.json
+
+# Browser verification artifacts.
+.playwright-cli/
+output/

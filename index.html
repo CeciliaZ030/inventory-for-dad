@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>产品档案库</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section id="loginView" class="login-view">
+      <form id="loginForm" class="login-panel">
+        <div class="brand login-brand">
+          <div class="brand-mark">档</div>
+          <div>
+            <h1>产品档案库</h1>
+            <p>请输入管理密码</p>
+          </div>
+        </div>
+        <input class="sr-only" type="text" autocomplete="username" value="admin" aria-label="用户名" />
+        <label>
+          <span>管理密码</span>
+          <input id="loginPassword" type="password" autocomplete="current-password" required />
+        </label>
+        <button class="primary" type="submit">登录</button>
+        <p id="loginError" class="login-error" hidden></p>
+      </form>
+    </section>
+
+    <div id="appRoot" class="app" hidden>
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">档</div>
+          <div>
+            <h1>产品档案库</h1>
+            <p>产品、进货、出货</p>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active" type="button">产品总览</button>
+          <button class="nav-item" type="button" data-action="open-product-form">新增产品</button>
+          <button class="nav-item" type="button" data-action="open-ledger-form">登记进出货</button>
+        </nav>
+
+        <div class="side-summary">
+          <span>当前产品</span>
+          <strong id="summaryProducts">0</strong>
+          <span>总库存</span>
+          <strong id="summaryStock">0</strong>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h2>产品状态</h2>
+            <p>点击产品行可查看该产品销售记录。</p>
+          </div>
+          <div class="top-actions">
+            <button class="secondary" type="button" data-action="reset-demo">重置示例</button>
+            <button class="secondary" type="button" data-action="open-ledger-form">登记进出货</button>
+            <button class="primary" type="button" data-action="open-product-form">新增产品</button>
+            <button class="secondary" type="button" data-action="logout">退出登录</button>
+          </div>
+        </header>
+
+        <section class="metrics" aria-label="产品状态汇总">
+          <div class="metric">
+            <span>有库存</span>
+            <strong id="metricInStock">0</strong>
+          </div>
+          <div class="metric">
+            <span>缺货</span>
+            <strong id="metricOutStock">0</strong>
+          </div>
+          <div class="metric">
+            <span>本月出货</span>
+            <strong id="metricMonthOut">0</strong>
+          </div>
+          <div class="metric">
+            <span>本月销售额</span>
+            <strong id="metricMonthSales">¥0</strong>
+          </div>
+        </section>
+
+        <section class="toolbar" aria-label="筛选产品">
+          <label class="search">
+            <span>搜索</span>
+            <input id="searchInput" type="search" placeholder="产品名、编号、分类" />
+          </label>
+          <label>
+            <span>分类</span>
+            <select id="categoryFilter">
+              <option value="all">全部分类</option>
+            </select>
+          </label>
+          <label>
+            <span>状态</span>
+            <select id="statusFilter">
+              <option value="active">未归档</option>
+              <option value="all">全部</option>
+              <option value="in-stock">有库存</option>
+              <option value="out-of-stock">缺货</option>
+              <option value="archived">已归档</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="table-wrap" aria-label="产品列表">
+          <table>
+            <thead>
+              <tr>
+                <th>产品</th>
+                <th>分类</th>
+                <th>当前库存</th>
+                <th>累计进货</th>
+                <th>累计出货</th>
+                <th>最近出货</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="productRows"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state" hidden>暂无产品，先新增一个产品。</div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="productDialog">
+      <form id="productForm" method="dialog" class="dialog-body">
+        <header>
+          <h3 id="productDialogTitle">新增产品</h3>
+          <button class="icon-button" type="button" data-action="close-product-form" aria-label="关闭">×</button>
+        </header>
+        <input id="productId" type="hidden" />
+        <div class="form-grid">
+          <label>
+            <span>产品名称</span>
+            <input id="productName" required maxlength="60" />
+          </label>
+          <label>
+            <span>产品编号</span>
+            <input id="productSku" required maxlength="40" />
+          </label>
+          <label>
+            <span>分类</span>
+            <input id="productCategory" required maxlength="40" />
+          </label>
+          <label>
+            <span>规格型号</span>
+            <input id="productSpec" maxlength="60" />
+          </label>
+          <label>
+            <span>单位</span>
+            <input id="productUnit" required maxlength="20" value="件" />
+          </label>
+          <label>
+            <span>状态</span>
+            <select id="productArchived">
+              <option value="false">未归档</option>
+              <option value="true">已归档</option>
+            </select>
+          </label>
+          <label class="wide">
+            <span>备注</span>
+            <textarea id="productNote" maxlength="200" rows="3"></textarea>
+          </label>
+        </div>
+        <footer>
+          <button class="secondary" type="button" data-action="close-product-form">取消</button>
+          <button class="primary" type="submit">保存</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="ledgerDialog">
+      <form id="ledgerForm" method="dialog" class="dialog-body">
+        <header>
+          <h3>登记进出货</h3>
+          <button class="icon-button" type="button" data-action="close-ledger-form" aria-label="关闭">×</button>
+        </header>
+        <div class="form-grid">
+          <label class="wide">
+            <span>产品</span>
+            <select id="ledgerProduct" required></select>
+          </label>
+          <label>
+            <span>类型</span>
+            <select id="ledgerType" required>
+              <option value="in">进货</option>
+              <option value="out">出货 / 销售</option>
+              <option value="return">退货</option>
+              <option value="adjust">库存调整</option>
+            </select>
+          </label>
+          <label>
+            <span>数量</span>
+            <input id="ledgerQuantity" type="number" min="1" step="1" required />
+          </label>
+          <label>
+            <span>单价</span>
+            <input id="ledgerPrice" type="number" min="0" step="0.01" required />
+          </label>
+          <label>
+            <span>日期</span>
+            <input id="ledgerDate" type="date" required />
+          </label>
+          <label>
+            <span>客户 / 供应商</span>
+            <input id="ledgerParty" maxlength="60" />
+          </label>
+          <label>
+            <span>经办人</span>
+            <input id="ledgerOwner" maxlength="40" />
+          </label>
+          <label class="wide">
+            <span>备注</span>
+            <textarea id="ledgerNote" maxlength="200" rows="3"></textarea>
+          </label>
+        </div>
+        <footer>
+          <button class="secondary" type="button" data-action="close-ledger-form">取消</button>
+          <button class="primary" type="submit">登记</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="recordDialog" class="record-dialog">
+      <section class="dialog-body">
+        <header>
+          <div>
+            <h3 id="recordTitle">销售记录</h3>
+            <p id="recordSubtitle"></p>
+          </div>
+          <button class="icon-button" type="button" data-action="close-records" aria-label="关闭">×</button>
+        </header>
+        <div class="record-stats">
+          <div>
+            <span>当前库存</span>
+            <strong id="recordStock">0</strong>
+          </div>
+          <div>
+            <span>累计进货</span>
+            <strong id="recordIn">0</strong>
+          </div>
+          <div>
+            <span>累计出货</span>
+            <strong id="recordOut">0</strong>
+          </div>
+          <div>
+            <span>销售额</span>
+            <strong id="recordSales">¥0</strong>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="记录类型">
+          <button class="tab active" type="button" data-record-filter="all">全部</button>
+          <button class="tab" type="button" data-record-filter="in">进货</button>
+          <button class="tab" type="button" data-record-filter="out">出货</button>
+          <button class="tab" type="button" data-record-filter="return">退货</button>
+          <button class="tab" type="button" data-record-filter="adjust">调整</button>
+        </div>
+        <div class="record-table">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>类型</th>
+                <th>数量</th>
+                <th>单价</th>
+                <th>金额</th>
+                <th>客户 / 供应商</th>
+                <th>备注</th>
+              </tr>
+            </thead>
+            <tbody id="recordRows"></tbody>
+          </table>
+          <div id="recordEmpty" class="empty-state" hidden>暂无记录。</div>
+        </div>
+      </section>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

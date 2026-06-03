@@ -1,0 +1,114 @@
+{
+  "products": [
+    {
+      "id": "p-1001",
+      "name": "产品A",
+      "sku": "A-001",
+      "category": "主推产品",
+      "spec": "标准款",
+      "unit": "件",
+      "note": "常用示例产品",
+      "archived": false,
+      "createdAt": "2026-05-18T09:20:00.000Z",
+      "updatedAt": "2026-05-25T10:00:00.000Z"
+    },
+    {
+      "id": "p-1002",
+      "name": "产品B",
+      "sku": "B-002",
+      "category": "配件",
+      "spec": "加强款",
+      "unit": "套",
+      "note": "",
+      "archived": false,
+      "createdAt": "2026-05-19T07:30:00.000Z",
+      "updatedAt": "2026-05-24T11:00:00.000Z"
+    },
+    {
+      "id": "p-1003",
+      "name": "产品C",
+      "sku": "C-003",
+      "category": "备货",
+      "spec": "小号",
+      "unit": "箱",
+      "note": "低库存示例",
+      "archived": false,
+      "createdAt": "2026-05-20T07:30:00.000Z",
+      "updatedAt": "2026-05-26T11:00:00.000Z"
+    }
+  ],
+  "ledger": [
+    {
+      "id": "l-1001",
+      "productId": "p-1001",
+      "type": "in",
+      "quantity": 80,
+      "price": 52,
+      "date": "2026-05-18",
+      "party": "华东供应商",
+      "owner": "老李",
+      "note": "首次进货",
+      "createdAt": "2026-05-18T09:25:00.000Z"
+    },
+    {
+      "id": "l-1002",
+      "productId": "p-1001",
+      "type": "out",
+      "quantity": 18,
+      "price": 88,
+      "date": "2026-05-21",
+      "party": "客户一",
+      "owner": "老李",
+      "note": "门店出货",
+      "createdAt": "2026-05-21T10:20:00.000Z"
+    },
+    {
+      "id": "l-1003",
+      "productId": "p-1001",
+      "type": "out",
+      "quantity": 25,
+      "price": 90,
+      "date": "2026-06-02",
+      "party": "客户二",
+      "owner": "小王",
+      "note": "批量销售",
+      "createdAt": "2026-06-02T08:10:00.000Z"
+    },
+    {
+      "id": "l-1004",
+      "productId": "p-1002",
+      "type": "in",
+      "quantity": 40,
+      "price": 120,
+      "date": "2026-05-19",
+      "party": "南方供应商",
+      "owner": "老李",
+      "note": "",
+      "createdAt": "2026-05-19T07:30:00.000Z"
+    },
+    {
+      "id": "l-1005",
+      "productId": "p-1002",
+      "type": "out",
+      "quantity": 40,
+      "price": 168,
+      "date": "2026-05-25",
+      "party": "客户三",
+      "owner": "老李",
+      "note": "已售完",
+      "createdAt": "2026-05-25T16:00:00.000Z"
+    },
+    {
+      "id": "l-1006",
+      "productId": "p-1003",
+      "type": "in",
+      "quantity": 12,
+      "price": 210,
+      "date": "2026-05-26",
+      "party": "本地供应商",
+      "owner": "小王",
+      "note": "",
+      "createdAt": "2026-05-26T12:00:00.000Z"
+    }
+  ]
+}
